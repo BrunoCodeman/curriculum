@@ -1,35 +1,41 @@
+
+import 'package:curriculum/components/header.dart';
+import 'package:curriculum/constants.dart';
 import 'package:flutter/material.dart';
 
-class CurriculumPage extends StatelessWidget {
-  final language = 'EN';
+class CurriculumPage extends StatefulWidget {
   const CurriculumPage({super.key});
 
   @override
+  State<CurriculumPage> createState() => _CurriculumPageState();
+}
+
+class _CurriculumPageState extends State<CurriculumPage> {
+  var _curriculum = curriculums['en'];
+  @override
   Widget build(BuildContext context) {
-    const avatarUrl =
-        'https://media.licdn.com/dms/image/D4E03AQHBY_HSMZDX2Q/profile-displayphoto-shrink_800_800/0/1718230023865?e=1724284800&v=beta&t=I_TwgAILgroQxG5HsacUU4TppNQ-AGg0bkPTUo9lWdM';
-    return const Column(
+    return Column(
       children: [
-        Card(
-          child: Row(
-            children: [
-              CircleAvatar(
-                backgroundImage: NetworkImage(avatarUrl),
-              ),
-              SizedBox(
-                width: 20,
-              ),
-              Column(
-                children: [
-                  Text('Bruno de Oliva Bemfica'),
-                  Text('Senior Software Engineer'),
-                  Text('Graduated in Systems Analysis and Development (2011)')
-                ],
-              )
-            ],
-          ),
+        Header(personalData: _curriculum!.personalData),
+        DropdownMenu<SelectedLanguage>(
+          dropdownMenuEntries: _buildDropdownMenuEntries(),
+          onSelected: (value) {
+            if (value != null) {
+              setState(() {
+                _curriculum = curriculums[value.name];
+              });
+            } else {
+              print('no value');
+            }
+          },
         )
       ],
     );
+  }
+
+  List<DropdownMenuEntry<SelectedLanguage>> _buildDropdownMenuEntries() {
+    return SelectedLanguage.values
+        .map((e) => DropdownMenuEntry(value: e, label: e.name))
+        .toList();
   }
 }
