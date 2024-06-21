@@ -9,11 +9,9 @@ class Curriculum {
   final List<Language> languages;
   final List<Lecture> lectures;
   final PersonalData personalData;
-  final String pictureUrl;
   final String intro;
 
   const Curriculum({
-    required this.pictureUrl,
     required this.experiences,
     required this.lectures,
     required this.languages,
