@@ -6,3 +6,13 @@ double calculateConstrainedWidth(double screenWidth) {
           : screenWidth)
       .clamp(0.0, maxWidth);
 }
+
+enum CurriculumMessageType {
+  labelJobExperiencesList,
+  labelIntroSession,
+  labelSkillsSession,
+  labelCoursesSession,
+  labelLecturesSession,
+  labelLanguagesSession,
+  textFieldJobExperiencList
+}

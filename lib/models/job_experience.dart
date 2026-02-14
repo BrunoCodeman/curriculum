@@ -4,11 +4,13 @@ class JobExperience {
   final DateTime startDate;
   final DateTime endDate;
   final String description;
-  final String skills;
+  final String jobTitle;
+  final List<String> skills;
 
   const JobExperience({
     required this.companyLogoUrl,
     required this.companyName,
+    required this.jobTitle,
     required this.description,
     required this.startDate,
     required this.endDate,

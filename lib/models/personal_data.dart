@@ -3,10 +3,11 @@ class PersonalData {
   final String fullName;
   final String title;
   final String graduation;
-  const PersonalData({
-    required this.avatarUrl,
-    required this.fullName,
-    required this.title,
-    required this.graduation,
-  });
+  final String backgroundImage;
+  const PersonalData(
+      {required this.avatarUrl,
+      required this.fullName,
+      required this.title,
+      required this.graduation,
+      required this.backgroundImage});
 }

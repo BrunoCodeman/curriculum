@@ -1,21 +1,30 @@
-import 'package:curriculum/curriculum_page.dart';
+import 'package:curriculum/constants.dart';
+import 'package:curriculum/pages/curriculum_page.dart';
+import 'package:curriculum/pages/mobile_curriculum_page.dart';
 import 'package:flutter/material.dart';
-
 import 'helpers.dart';
+import 'models/curriculum.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 void main() {
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
 
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  var curriculum = curriculums['🇬🇧']!;
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final constrainedWidth = calculateConstrainedWidth(screenWidth);
-
+    final margin = screenWidth - constrainedWidth;
     return MaterialApp(
       title: 'Curriculum',
       debugShowCheckedModeBanner: false,
@@ -39,12 +48,52 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
       ),
       home: Scaffold(
-          body: Center(
-        child: SizedBox(
-          width: constrainedWidth,
-          child: const CurriculumPage(),
-        ),
-      )),
+        body: Stack(children: [
+          screenWidth <= 500
+              ? MobileCurriculumPage(
+                  curriculum: curriculum,
+                )
+              : Padding(
+                  padding: EdgeInsets.only(left: margin, right: margin),
+                  child: CurriculumPage(curriculum: curriculum),
+                ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              DropdownMenu<String>(
+                width: 45,
+                initialSelection: '🇬🇧',
+                textStyle: const TextStyle(fontFamily: "Noto"),
+                menuStyle: const MenuStyle(
+                    backgroundColor: WidgetStateColor.transparent),
+                dropdownMenuEntries: _buildDropdownMenuEntries(),
+                onSelected: (value) {
+                  if (value != null) {
+                    setState(() {
+                      curriculum = curriculums[value]!;
+                    });
+                  } else {
+                    print('no value');
+                  }
+                },
+              ),
+            ],
+          )
+        ]),
+      ),
     );
+  }
+
+  List<DropdownMenuEntry<String>> _buildDropdownMenuEntries() {
+    const flags = ["🇧🇷", "🇬🇧", '🇫🇷', '🇪🇸'];
+    return flags
+        .map((e) => DropdownMenuEntry(
+            value: e,
+            label: e,
+            labelWidget: Text(
+              e,
+              style: const TextStyle(fontFamily: "Noto"),
+            )))
+        .toList();
   }
 }
